@@ -1,0 +1,1318 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "School Management API",
+    "version": "v1",
+    "description": "No authentication. Snake case only; unknown/read-only fields and explicit null are rejected. PATCH omission preserves values. See docs/api.md."
+  },
+  "tags": [
+    {
+      "name": "SchoolManagementService"
+    }
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/api/v1/classes": {
+      "get": {
+        "operationId": "SchoolManagementService_ListClasses",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ListClassesResponse"
+            }
+          },
+          "default": {
+            "description": "Structured API error; see reason for business cause.",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "404": {
+            "description": "Resource or parent not found",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "409": {
+            "description": "Unique conflict or failed business precondition",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "500": {
+            "description": "Internal error (sanitized)",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "default": 1
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          {
+            "name": "school_id",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "grade",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "SchoolManagementService"
+        ]
+      },
+      "post": {
+        "operationId": "SchoolManagementService_CreateClass",
+        "responses": {
+          "default": {
+            "description": "Structured API error; see reason for business cause.",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "201": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1Class"
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "404": {
+            "description": "Resource or parent not found",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "409": {
+            "description": "Unique conflict or failed business precondition",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "500": {
+            "description": "Internal error (sanitized)",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1CreateClassRequest"
+            }
+          }
+        ],
+        "tags": [
+          "SchoolManagementService"
+        ]
+      }
+    },
+    "/api/v1/classes/{id}": {
+      "get": {
+        "operationId": "SchoolManagementService_GetClass",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1Class"
+            }
+          },
+          "default": {
+            "description": "Structured API error; see reason for business cause.",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "404": {
+            "description": "Resource or parent not found",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "409": {
+            "description": "Unique conflict or failed business precondition",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "500": {
+            "description": "Internal error (sanitized)",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "SchoolManagementService"
+        ]
+      },
+      "delete": {
+        "operationId": "SchoolManagementService_DeleteClass",
+        "responses": {
+          "default": {
+            "description": "Structured API error; see reason for business cause.",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "204": {
+            "description": "Deleted. No response body."
+          },
+          "400": {
+            "description": "Invalid input",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "404": {
+            "description": "Resource or parent not found",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "409": {
+            "description": "Unique conflict or failed business precondition",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "500": {
+            "description": "Internal error (sanitized)",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "SchoolManagementService"
+        ]
+      },
+      "patch": {
+        "operationId": "SchoolManagementService_UpdateClass",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1Class"
+            }
+          },
+          "default": {
+            "description": "Structured API error; see reason for business cause.",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "404": {
+            "description": "Resource or parent not found",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "409": {
+            "description": "Unique conflict or failed business precondition",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "500": {
+            "description": "Internal error (sanitized)",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SchoolManagementServiceUpdateClassBody"
+            }
+          }
+        ],
+        "tags": [
+          "SchoolManagementService"
+        ]
+      }
+    },
+    "/api/v1/schools": {
+      "get": {
+        "operationId": "SchoolManagementService_ListSchools",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ListSchoolsResponse"
+            }
+          },
+          "default": {
+            "description": "Structured API error; see reason for business cause.",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "404": {
+            "description": "Resource or parent not found",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "409": {
+            "description": "Unique conflict or failed business precondition",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "500": {
+            "description": "Internal error (sanitized)",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "default": 1
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "SchoolManagementService"
+        ]
+      },
+      "post": {
+        "operationId": "SchoolManagementService_CreateSchool",
+        "responses": {
+          "default": {
+            "description": "Structured API error; see reason for business cause.",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "201": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1School"
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "404": {
+            "description": "Resource or parent not found",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "409": {
+            "description": "Unique conflict or failed business precondition",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "500": {
+            "description": "Internal error (sanitized)",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1CreateSchoolRequest"
+            }
+          }
+        ],
+        "tags": [
+          "SchoolManagementService"
+        ]
+      }
+    },
+    "/api/v1/schools/{id}": {
+      "get": {
+        "operationId": "SchoolManagementService_GetSchool",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1School"
+            }
+          },
+          "default": {
+            "description": "Structured API error; see reason for business cause.",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "404": {
+            "description": "Resource or parent not found",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "409": {
+            "description": "Unique conflict or failed business precondition",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "500": {
+            "description": "Internal error (sanitized)",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "SchoolManagementService"
+        ]
+      },
+      "delete": {
+        "operationId": "SchoolManagementService_DeleteSchool",
+        "responses": {
+          "default": {
+            "description": "Structured API error; see reason for business cause.",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "204": {
+            "description": "Deleted. No response body."
+          },
+          "400": {
+            "description": "Invalid input",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "404": {
+            "description": "Resource or parent not found",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "409": {
+            "description": "Unique conflict or failed business precondition",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "500": {
+            "description": "Internal error (sanitized)",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "SchoolManagementService"
+        ]
+      },
+      "patch": {
+        "operationId": "SchoolManagementService_UpdateSchool",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1School"
+            }
+          },
+          "default": {
+            "description": "Structured API error; see reason for business cause.",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "404": {
+            "description": "Resource or parent not found",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "409": {
+            "description": "Unique conflict or failed business precondition",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "500": {
+            "description": "Internal error (sanitized)",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SchoolManagementServiceUpdateSchoolBody"
+            }
+          }
+        ],
+        "tags": [
+          "SchoolManagementService"
+        ]
+      }
+    },
+    "/api/v1/students": {
+      "get": {
+        "operationId": "SchoolManagementService_ListStudents",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ListStudentsResponse"
+            }
+          },
+          "default": {
+            "description": "Structured API error; see reason for business cause.",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "404": {
+            "description": "Resource or parent not found",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "409": {
+            "description": "Unique conflict or failed business precondition",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "500": {
+            "description": "Internal error (sanitized)",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "default": 1
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          {
+            "name": "school_id",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "class_id",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "student_no",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "SchoolManagementService"
+        ]
+      },
+      "post": {
+        "operationId": "SchoolManagementService_CreateStudent",
+        "responses": {
+          "default": {
+            "description": "Structured API error; see reason for business cause.",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "201": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1Student"
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "404": {
+            "description": "Resource or parent not found",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "409": {
+            "description": "Unique conflict or failed business precondition",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "500": {
+            "description": "Internal error (sanitized)",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1CreateStudentRequest"
+            }
+          }
+        ],
+        "tags": [
+          "SchoolManagementService"
+        ]
+      }
+    },
+    "/api/v1/students/{id}": {
+      "get": {
+        "operationId": "SchoolManagementService_GetStudent",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1Student"
+            }
+          },
+          "default": {
+            "description": "Structured API error; see reason for business cause.",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "404": {
+            "description": "Resource or parent not found",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "409": {
+            "description": "Unique conflict or failed business precondition",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "500": {
+            "description": "Internal error (sanitized)",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "SchoolManagementService"
+        ]
+      },
+      "delete": {
+        "operationId": "SchoolManagementService_DeleteStudent",
+        "responses": {
+          "default": {
+            "description": "Structured API error; see reason for business cause.",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "204": {
+            "description": "Deleted. No response body."
+          },
+          "400": {
+            "description": "Invalid input",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "404": {
+            "description": "Resource or parent not found",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "409": {
+            "description": "Unique conflict or failed business precondition",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "500": {
+            "description": "Internal error (sanitized)",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "SchoolManagementService"
+        ]
+      },
+      "patch": {
+        "operationId": "SchoolManagementService_UpdateStudent",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1Student"
+            }
+          },
+          "default": {
+            "description": "Structured API error; see reason for business cause.",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "404": {
+            "description": "Resource or parent not found",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "409": {
+            "description": "Unique conflict or failed business precondition",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          },
+          "500": {
+            "description": "Internal error (sanitized)",
+            "schema": {
+              "$ref": "#/definitions/APIError"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SchoolManagementServiceUpdateStudentBody"
+            }
+          }
+        ],
+        "tags": [
+          "SchoolManagementService"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "SchoolManagementServiceUpdateClassBody": {
+      "type": "object",
+      "properties": {
+        "school_id": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$",
+          "description": "Unsigned 64-bit ID encoded as decimal string."
+        },
+        "grade": {
+          "type": "string",
+          "maxLength": 32,
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "SchoolManagementServiceUpdateSchoolBody": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 255,
+          "minLength": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "SchoolManagementServiceUpdateStudentBody": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "student_no": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "class_id": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$",
+          "description": "Unsigned 64-bit ID encoded as decimal string."
+        }
+      },
+      "additionalProperties": false
+    },
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "rpcStatus": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    },
+    "v1Class": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$",
+          "description": "Unsigned 64-bit ID encoded as decimal string.",
+          "readOnly": true
+        },
+        "school_id": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$",
+          "description": "Unsigned 64-bit ID encoded as decimal string."
+        },
+        "grade": {
+          "type": "string",
+          "maxLength": 32,
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "created_at": {
+          "type": "string",
+          "readOnly": true
+        },
+        "updated_at": {
+          "type": "string",
+          "readOnly": true
+        }
+      }
+    },
+    "v1CreateClassRequest": {
+      "type": "object",
+      "properties": {
+        "school_id": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$",
+          "description": "Unsigned 64-bit ID encoded as decimal string."
+        },
+        "grade": {
+          "type": "string",
+          "maxLength": 32,
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "school_id",
+        "grade",
+        "name",
+        "code"
+      ]
+    },
+    "v1CreateSchoolRequest": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 255,
+          "minLength": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "code"
+      ]
+    },
+    "v1CreateStudentRequest": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "student_no": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "class_id": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$",
+          "description": "Unsigned 64-bit ID encoded as decimal string."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "student_no",
+        "class_id"
+      ]
+    },
+    "v1ListClassesResponse": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1Class"
+          }
+        },
+        "total": {
+          "type": "string",
+          "format": "int64"
+        },
+        "page": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "page_size": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "v1ListSchoolsResponse": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1School"
+          }
+        },
+        "total": {
+          "type": "string",
+          "format": "int64"
+        },
+        "page": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "page_size": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "v1ListStudentsResponse": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1Student"
+          }
+        },
+        "total": {
+          "type": "string",
+          "format": "int64"
+        },
+        "page": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "page_size": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "v1School": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$",
+          "description": "Unsigned 64-bit ID encoded as decimal string.",
+          "readOnly": true
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 255,
+          "minLength": 0
+        },
+        "created_at": {
+          "type": "string",
+          "readOnly": true
+        },
+        "updated_at": {
+          "type": "string",
+          "readOnly": true
+        }
+      }
+    },
+    "v1Student": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$",
+          "description": "Unsigned 64-bit ID encoded as decimal string.",
+          "readOnly": true
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "student_no": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "class_id": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$",
+          "description": "Unsigned 64-bit ID encoded as decimal string."
+        },
+        "school_id": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$",
+          "description": "Unsigned 64-bit ID encoded as decimal string.",
+          "readOnly": true
+        },
+        "created_at": {
+          "type": "string",
+          "readOnly": true
+        },
+        "updated_at": {
+          "type": "string",
+          "readOnly": true
+        }
+      }
+    },
+    "APIError": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "object",
+          "required": [
+            "reason",
+            "message",
+            "fields"
+          ],
+          "properties": {
+            "reason": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field": {
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

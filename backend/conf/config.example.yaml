@@ -1,0 +1,4 @@
+# Configuration is read from environment variables, not this example file.
+# SCHOOL_DB_DSN: school:<injected-password>@tcp(127.0.0.1:3306)/school?parseTime=true&loc=UTC
+SCHOOL_HTTP_ADDR: ":8080"
+SCHOOL_GRPC_ADDR: ":9090"
